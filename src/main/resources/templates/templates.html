@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Templates')}"></head>
+<body data-page="templates">
+<div class="shell">
+    <aside th:replace="~{fragments :: sidebar}"></aside>
+
+    <main class="main">
+        <header class="page-head reveal" style="--i:0">
+            <div>
+                <p class="eyebrow">Content</p>
+                <h1>Email sequence</h1>
+                <p class="lede">One template per onboarding day. Use <code>{{name}}</code>, <code>{{day}}</code> and <code>{{role}}</code> in the subject or body.</p>
+            </div>
+        </header>
+
+        <div class="composer">
+            <section class="timeline-wrap reveal" style="--i:1" aria-label="Sequence">
+                <ol class="timeline" id="template-rows">
+                    <li class="skeleton skeleton-line"></li>
+                    <li class="skeleton skeleton-line"></li>
+                    <li class="skeleton skeleton-line"></li>
+                </ol>
+                <button class="timeline-add" id="template-new" type="button">
+                    <span class="node node-add" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></svg>
+                    </span>
+                    <span>Add a day</span>
+                </button>
+            </section>
+
+            <section class="panel editor reveal" style="--i:2">
+                <div class="editor-head">
+                    <div>
+                        <p class="eyebrow" id="template-form-eyebrow">New template</p>
+                        <h2 id="template-form-title">Add a day</h2>
+                    </div>
+                </div>
+                <form id="template-form" class="form" novalidate>
+                    <input type="hidden" name="id">
+                    <div class="form-row">
+                        <div class="field field-narrow">
+                            <label for="t-day">Day</label>
+                            <input id="t-day" class="mono" name="dayNumber" type="number" min="1" step="1" required>
+                            <p class="field-error" data-for="dayNumber"></p>
+                        </div>
+                        <div class="field">
+                            <span class="label">Status</span>
+                            <label class="switch">
+                                <input name="active" type="checkbox" checked>
+                                <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+                                <span class="switch-text">Active</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="t-subject">Subject</label>
+                        <input id="t-subject" name="subject" required maxlength="200">
+                        <p class="field-error" data-for="subject"></p>
+                    </div>
+                    <div class="field">
+                        <label for="t-body">Body</label>
+                        <textarea id="t-body" name="body" rows="10" required></textarea>
+                        <p class="field-error" data-for="body"></p>
+                    </div>
+                    <p class="form-error" role="alert" hidden></p>
+                    <div class="form-actions">
+                        <button class="btn btn-primary" type="submit" id="template-submit">Add template</button>
+                    </div>
+                </form>
+
+                <figure class="mail" aria-live="polite">
+                    <figcaption class="eyebrow">Preview</figcaption>
+                    <div class="mail-meta">
+                        <span class="avatar" aria-hidden="true">AR</span>
+                        <div>
+                            <p class="mail-to">To Asha Rao <span class="mono">asha@example.com</span></p>
+                            <p class="mail-subject" id="preview-subject">--</p>
+                        </div>
+                        <span class="mail-day mono" id="preview-day">Day --</span>
+                    </div>
+                    <pre class="mail-body" id="preview-body">--</pre>
+                </figure>
+            </section>
+        </div>
+
+        <p class="alert" id="page-error" role="alert" hidden></p>
+    </main>
+</div>
+</body>
+</html>

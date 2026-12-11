@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Send log')}"></head>
+<body data-page="logs">
+<div class="shell">
+    <aside th:replace="~{fragments :: sidebar}"></aside>
+
+    <main class="main">
+        <header class="page-head reveal" style="--i:0">
+            <div>
+                <p class="eyebrow">Audit</p>
+                <h1>Send log</h1>
+                <p class="lede">Every attempt, newest first. A failed send is retried on the same row at the next run, up to 3 attempts.</p>
+            </div>
+        </header>
+
+        <section class="panel reveal" style="--i:1">
+            <div class="toolbar">
+                <div class="segmented" role="tablist" aria-label="Filter by status" id="log-filter">
+                    <button role="tab" aria-selected="true" data-status="">All <span class="count mono" data-count="ALL"></span></button>
+                    <button role="tab" aria-selected="false" data-status="SENT">Sent <span class="count mono" data-count="SENT"></span></button>
+                    <button role="tab" aria-selected="false" data-status="FAILED">Failed <span class="count mono" data-count="FAILED"></span></button>
+                    <button role="tab" aria-selected="false" data-status="PENDING">Pending <span class="count mono" data-count="PENDING"></span></button>
+                </div>
+            </div>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>Time (IST)</th>
+                    <th>User</th>
+                    <th>Day</th>
+                    <th>Status</th>
+                    <th>Attempts</th>
+                    <th>Error</th>
+                </tr>
+                </thead>
+                <tbody id="log-rows"></tbody>
+            </table>
+        </section>
+
+        <p class="alert" id="page-error" role="alert" hidden></p>
+    </main>
+</div>
+</body>
+</html>

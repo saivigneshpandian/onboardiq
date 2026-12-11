@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title} + ' · OnboardIQ'">OnboardIQ</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2318181b'/%3E%3Cpath d='M9 17.5l4.5 4.5L23 11' stroke='%2334d399' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap">
+    <link rel="stylesheet" th:href="@{/css/app.css(v=2)}">
+    <script th:src="@{/js/app.js(v=2)}" defer></script>
+</head>
+<body>
+
+<aside th:fragment="sidebar" class="sidebar">
+    <a class="brand" th:href="@{/}">
+        <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M9 17.5l4.5 4.5L23 11" stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span class="brand-text">OnboardIQ<small>Admin</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+        <a th:href="@{/}" th:classappend="${page == 'overview'} ? 'active'" th:aria-current="${page == 'overview'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="9" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="5" rx="1.8"/><rect x="13.5" y="11.5" width="7" height="9" rx="1.8"/><rect x="3.5" y="15.5" width="7" height="5" rx="1.8"/></svg>
+            Overview
+        </a>
+        <a th:href="@{/users}" th:classappend="${page == 'users'} ? 'active'" th:aria-current="${page == 'users'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.75 19.5c.9-3.2 3.3-5 6.25-5s5.35 1.8 6.25 5"/><path d="M15.5 5.3a3.5 3.5 0 0 1 0 6.4"/><path d="M17.6 14.8c1.8.6 3 2.1 3.65 4.7"/></svg>
+            Users
+        </a>
+        <a th:href="@{/templates}" th:classappend="${page == 'templates'} ? 'active'" th:aria-current="${page == 'templates'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3.5 6.5l8.5 6.5 8.5-6.5"/></svg>
+            Templates
+        </a>
+        <a th:href="@{/logs}" th:classappend="${page == 'logs'} ? 'active'" th:aria-current="${page == 'logs'} ? 'page'">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+            Send log
+        </a>
+    </nav>
+
+    <div class="schedule" aria-live="polite">
+        <div class="schedule-head">
+            <span class="pulse" aria-hidden="true"></span>
+            Daily job
+        </div>
+        <p class="schedule-next">Next run in <strong class="mono" id="next-run">--</strong></p>
+        <p class="schedule-meta mono">09:00 · Asia/Kolkata</p>
+    </div>
+</aside>
+
+</body>
+</html>

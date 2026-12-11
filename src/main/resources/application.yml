@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: onboardiq
+  # Load secrets from a local .env file (KEY=VALUE) when present. .env is git-ignored.
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:3306/onboardiq
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USER:}
+    password: ${MAIL_APP_PASSWORD:}
+    properties.mail.smtp.auth: true
+    properties.mail.smtp.starttls.enable: true
+
+onboarding:
+  cron: "0 0 9 * * *"
+  zone: Asia/Kolkata
+  max-attempts: 3
+  dry-run: ${ONBOARDING_DRY_RUN:false}
+  gemini:
+    enabled: ${GEMINI_ENABLED:false}
+    api-key: ${GEMINI_API_KEY:}
+    model: gemini-2.5-flash
+    timeout: 5s

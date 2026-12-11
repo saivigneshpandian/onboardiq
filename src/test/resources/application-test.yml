@@ -1,0 +1,18 @@
+# Test profile: in-memory H2 in MySQL mode, migrated by the same Flyway scripts.
+spring:
+  datasource:
+    url: jdbc:h2:mem:onboardiq;MODE=MySQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate.ddl-auto: none
+  mail:
+    username: test@example.com
+    password: test
+
+onboarding:
+  cron: "-"          # disables the scheduler; tests call the job directly
+  dry-run: true
+  gemini:
+    enabled: false

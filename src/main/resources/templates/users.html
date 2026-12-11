@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Users')}"></head>
+<body data-page="users">
+<div class="shell">
+    <aside th:replace="~{fragments :: sidebar}"></aside>
+
+    <main class="main">
+        <header class="page-head reveal" style="--i:0">
+            <div>
+                <p class="eyebrow">People</p>
+                <h1>Users</h1>
+                <p class="lede">Everyone in the onboarding sequence. Day 1 is the signup day; a paused user resumes at their real day.</p>
+            </div>
+            <button class="btn btn-primary" type="button" id="open-drawer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <span>Add user</span>
+            </button>
+        </header>
+
+        <section class="panel reveal" style="--i:1">
+            <div class="toolbar">
+                <div class="segmented" role="tablist" aria-label="Filter by status" id="user-filter">
+                    <button role="tab" aria-selected="true" data-status="">All <span class="count mono" data-count="ALL"></span></button>
+                    <button role="tab" aria-selected="false" data-status="ACTIVE">Active <span class="count mono" data-count="ACTIVE"></span></button>
+                    <button role="tab" aria-selected="false" data-status="PAUSED">Paused <span class="count mono" data-count="PAUSED"></span></button>
+                    <button role="tab" aria-selected="false" data-status="COMPLETED">Completed <span class="count mono" data-count="COMPLETED"></span></button>
+                </div>
+            </div>
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Signed up</th>
+                    <th>Progress</th>
+                    <th>Status</th>
+                    <th class="actions-col"><span class="sr-only">Actions</span></th>
+                </tr>
+                </thead>
+                <tbody id="user-rows"></tbody>
+            </table>
+        </section>
+
+        <p class="alert" id="page-error" role="alert" hidden></p>
+    </main>
+</div>
+
+<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+<aside class="drawer" id="drawer" aria-labelledby="drawer-title" role="dialog" aria-modal="true" hidden>
+    <div class="drawer-head">
+        <div>
+            <p class="eyebrow">New user</p>
+            <h2 id="drawer-title">Add to the sequence</h2>
+        </div>
+        <button class="icon-btn" type="button" id="close-drawer" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+    <form id="user-form" class="form" novalidate>
+        <div class="field">
+            <label for="f-name">Full name</label>
+            <input id="f-name" name="name" required maxlength="100" autocomplete="off" placeholder="Tanvi Deshpande">
+            <p class="field-error" data-for="name"></p>
+        </div>
+        <div class="field">
+            <label for="f-email">Email</label>
+            <input id="f-email" name="email" type="email" required maxlength="150" autocomplete="off" placeholder="tanvi.d@kestrelworks.in">
+            <p class="field-error" data-for="email"></p>
+        </div>
+        <div class="field">
+            <label for="f-role">Role <span class="optional">optional</span></label>
+            <input id="f-role" name="role" maxlength="50" autocomplete="off" placeholder="Operations Lead">
+            <p class="field-help">Used to personalise emails when Gemini is on.</p>
+        </div>
+        <div class="field">
+            <label for="f-signup">Signup date</label>
+            <input id="f-signup" name="signupDate" type="date" required>
+            <p class="field-help">Today means they get the Day 1 email on the next run.</p>
+            <p class="field-error" data-for="signupDate"></p>
+        </div>
+        <p class="form-error" role="alert" hidden></p>
+        <div class="drawer-actions">
+            <button class="btn btn-ghost" type="button" id="cancel-drawer">Cancel</button>
+            <button class="btn btn-primary" type="submit">Add user</button>
+        </div>
+    </form>
+</aside>
+</body>
+</html>

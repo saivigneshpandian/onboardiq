@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments :: head('Overview')}"></head>
+<body data-page="overview">
+<div class="shell">
+    <aside th:replace="~{fragments :: sidebar}"></aside>
+
+    <main class="main">
+        <header class="page-head reveal" style="--i:0">
+            <div>
+                <p class="eyebrow" id="today-label">Today</p>
+                <h1>Overview</h1>
+                <p class="lede">Each active user gets the email for their onboarding day, once. The job runs at 09:00 IST; run it now to test.</p>
+            </div>
+        </header>
+
+        <section class="bento" aria-label="Onboarding at a glance">
+
+            <!-- A: where everyone is in the sequence -->
+            <article class="tile tile-sequence reveal" style="--i:1">
+                <div class="tile-head">
+                    <h2>In the sequence</h2>
+                    <a class="tile-link" th:href="@{/users}">All users
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <div class="metric">
+                    <strong class="metric-value mono" id="stat-active" data-skeleton>0</strong>
+                    <span class="metric-label">active users</span>
+                </div>
+                <div class="daybars" id="daybars" aria-label="Active users by onboarding day">
+                    <div class="skeleton skeleton-block"></div>
+                </div>
+                <p class="tile-foot" id="sequence-foot">&nbsp;</p>
+            </article>
+
+            <!-- B: sends today -->
+            <article class="tile tile-sends reveal" style="--i:2">
+                <div class="tile-head"><h2>Sent today</h2></div>
+                <strong class="metric-value mono" id="stat-sent">0</strong>
+                <svg class="spark" id="spark" viewBox="0 0 140 36" preserveAspectRatio="none" aria-hidden="true"></svg>
+                <p class="tile-foot" id="spark-foot">Last 7 days</p>
+            </article>
+
+            <!-- C: failures today -->
+            <article class="tile tile-fail reveal" style="--i:3">
+                <div class="tile-head"><h2>Failed today</h2></div>
+                <strong class="metric-value mono" id="stat-failed">0</strong>
+                <p class="tile-foot">Retried next run, up to 3 attempts.</p>
+                <a class="tile-link" th:href="@{/logs(status='FAILED')}">Review failures
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+            </article>
+
+            <!-- D: run the job -->
+            <article class="tile tile-run reveal" style="--i:4" id="run-tile">
+                <div class="run-copy">
+                    <h2>Run the daily job</h2>
+                    <p>Safe to run any time: emails already sent today are skipped.</p>
+                </div>
+                <button id="run-job" class="btn btn-primary btn-lg" type="button">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5.5v13l11-6.5z"/></svg>
+                    <span>Run job now</span>
+                </button>
+                <dl class="run-result" id="run-result" hidden>
+                    <div><dt>Due</dt><dd class="mono" id="run-due">0</dd></div>
+                    <div><dt>Sent</dt><dd class="mono" id="run-sent">0</dd></div>
+                    <div><dt>Failed</dt><dd class="mono" id="run-failed">0</dd></div>
+                    <div><dt>Skipped</dt><dd class="mono" id="run-skipped">0</dd></div>
+                    <div class="run-at"><dt>Ran at</dt><dd class="mono" id="run-at">--</dd></div>
+                </dl>
+            </article>
+
+            <!-- E: recent activity -->
+            <article class="tile tile-activity reveal" style="--i:5">
+                <div class="tile-head">
+                    <h2>Recent sends</h2>
+                    <a class="tile-link" th:href="@{/logs}">Send log
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                    </a>
+                </div>
+                <ol class="activity" id="activity">
+                    <li class="skeleton skeleton-line"></li>
+                    <li class="skeleton skeleton-line"></li>
+                    <li class="skeleton skeleton-line"></li>
+                </ol>
+            </article>
+
+            <!-- F: finished and paused -->
+            <article class="tile tile-done reveal" style="--i:6">
+                <div class="tile-head"><h2>Finished</h2></div>
+                <strong class="metric-value mono" id="stat-completed">0</strong>
+                <p class="tile-foot">completed the sequence</p>
+                <div class="divider"></div>
+                <p class="paused-line"><span class="mono" id="stat-paused">0</span> paused</p>
+            </article>
+        </section>
+
+        <p class="alert" id="page-error" role="alert" hidden></p>
+    </main>
+</div>
+</body>
+</html>
